@@ -5,6 +5,7 @@ from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_state
 from player import Player
 from logger import log_event
+from shot import *
 import sys
 
 def main():
@@ -15,7 +16,9 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
 
+    Shot.containers = (shots,updatable,drawable)
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = updatable
     asteroid_field = AsteroidField()
@@ -43,6 +46,8 @@ def main():
 
         for obj in drawable:
             obj.draw(screen)
+        for shot in shots:
+            shot.update(dt)
 
         pygame.display.flip()
 
